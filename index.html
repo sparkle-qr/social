@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle Rainey Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* VOICE work sample: short, first person, numbers first
+   IDEA a one-sheet: name, the totals, then each account as a ruled entry with its reels
+   PICTURE the real videos in a clean row, view count under each
+   COLOUR white ground, ink text, hot pink only on numbers; night is deep ink with the same pink
+   TYPE Bebas Neue for the name and numbers + Archivo for everything else
+   LAYOUT thin rules divide every section; figures in a row; reels swipe sideways on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111011);--ink:light-dark(#141214,#f3eef0);--ink2:light-dark(#6a6368,#a99fa5);--pink:light-dark(#d8407f,#ff76ad);--rule:light-dark(#e6e1e3,#2c272a);--tile:light-dark(#f4f1f2,#1b191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--rule)}
+header{padding:clamp(40px,7vw,96px) 0 clamp(32px,4vw,56px)}
+h1{font:400 clamp(64px,10vw,128px)/.86 "Bebas Neue",sans-serif;margin:0}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,48px)}
+.big b,.nums b{display:block;font:400 clamp(44px,5.5vw,72px)/1 "Bebas Neue",sans-serif;color:var(--pink);white-space:nowrap}
+.big span,.nums span{display:block;font-size:14px;line-height:1.35;color:var(--ink2);max-width:18em}
+h2.label{font:700 13px/1 Archivo,sans-serif;color:var(--ink2);margin:0 0 14px}
+.accts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.accts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;min-height:44px}
+.accts a:hover .n,.accts a:focus-visible .n{color:var(--pink)}
+.accts .n{font:400 clamp(26px,3vw,34px)/1 "Bebas Neue",sans-serif}
+.accts .h{font-size:14px;color:var(--ink2);text-align:right}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 48px;align-items:start}
+h2{font:400 clamp(40px,5vw,60px)/.95 "Bebas Neue",sans-serif;margin:0}
+.handle{font-size:14px;color:var(--ink2);margin:6px 0 0}
+.handle a{color:var(--ink2)}
+.why{margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.5;max-width:34em}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(24px,3vw,36px)}
+.nums b{font-size:clamp(36px,4vw,52px)}
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*14px)/5);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(24px,3vw,36px);padding-bottom:10px}
+.reel{margin:0;scroll-snap-align:start}
+.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--tile)}
+.reel figcaption{margin-top:8px;font-size:13px;line-height:1.35;color:var(--ink2)}
+.reel figcaption b{display:block;font:400 28px/1 "Bebas Neue",sans-serif;color:var(--pink)}
+.reel figcaption a{text-decoration:none}
+.reel figcaption a:hover{text-decoration:underline}
+.gfx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:20px}
+.gfx img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:8px;background:var(--tile)}
+.sub{font-size:13px;color:var(--ink2);margin:28px 0 0}
+.mail{display:inline-block;font:400 clamp(32px,5vw,56px)/1 "Bebas Neue",sans-serif;color:var(--pink);text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline}
+.src{font-size:13px;color:var(--ink2);margin:20px 0 0}
+@media(max-width:900px){.reels{grid-auto-columns:calc((100% - 2*14px)/3.2)}.gfx{grid-template-columns:repeat(3,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ph{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:minmax(0,1fr)}.big div{display:flex;align-items:baseline;gap:14px}.big b{min-width:3.2em}}
+@media(max-width:600px){.reels{grid-auto-columns:58%}.accts a{grid-template-columns:minmax(0,1fr)}.accts .h{text-align:left}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Sparkle Rainey</h1>
+    <div class="big">
+      <div><b>453K+</b><span>TikTok views across the three accounts I run</span></div>
+      <div><b>139.1K</b><span>views on my top video, a DC venue</span></div>
+      <div><b>33,000+</b><span>Instagram accounts reached in one month for YPA</span></div>
+    </div>
+  </div>
+</header>
+
+<section aria-labelledby="accts-h">
+  <div class="wrap">
+    <h2 class="label" id="accts-h">Accounts and campaigns</h2>
+    <ul class="accts" id="accts"></ul>
+  </div>
+</section>
+
+<div id="projects"></div>
+
+<section aria-label="Contact">
+  <div class="wrap">
+    <a class="mail" href="mailto:raineysparkle@gmail.com">raineysparkle@gmail.com</a>
+    <p class="src">TikTok and Instagram counts as of December 7, 2026. Amplify GA figures from the 2024 campaign.</p>
+  </div>
+</section>
+
+<script>
+{
+const TT = (h,id) => `https://www.tiktok.com/@${h}/video/${id}`;
+const IG = sc => `https://www.instagram.com/reel/${sc}/`;
+const projects = [
+  {id:'personal', name:'Personal', handle:'@matchamademedoit', href:'https://www.tiktok.com/@matchamademedoit', kind:'TikTok',
+   why:'My own TikTok on where to go out in DC.',
+   nums:[['376K+','views across 111 posts'],['65.2K','likes'],['8,281','saves on one video'],['506','followers']],
+   reels:[['p_kuro',139100,'Kuro listening bar',TT('matchamademedoit','7693219871777197325')],['p_happyhour',39600,'Morini Mondays',TT('matchamademedoit','7667599062274690317')],['p_door',30900,'Air Lounge',TT('matchamademedoit','7659925608591396109')],['p_porchfest',24200,'Porchfest, Adams Morgan',TT('matchamademedoit','7705572965378706702')],['p_weeknight',16400,'Weeknight spots',TT('matchamademedoit','7641423546593316110')]]},
+  {id:'activism', name:'Activism', handle:'@ypa.sparkle', href:'https://www.tiktok.com/@ypa.sparkle', kind:'TikTok',
+   why:'A decentralized channel for YPA\'s message, in my own voice.',
+   nums:[['25.6K','views across 12 posts'],['9,991','views on the top video'],['2,863','likes'],['4','followers']],
+   reels:[['a_mississippi',9991,'Midterm results night',TT('ypa.sparkle','7704469502980885791')],['a_georgia',9540,'Election night in DC',TT('ypa.sparkle','7704863281520938270')]]},
+  {id:'ypa', name:'Young People\'s Alliance', handle:'Instagram @youngpeoplesalliance · TikTok @young.peoples.all', href:'https://www.tiktok.com/@young.peoples.all',
+   why:'The organization\'s Instagram and TikTok, which I run.',
+   nums:[['51.2K','TikTok views across 45 posts'],['33,812','Instagram plays on the last 21 reels'],['9,134','TikTok likes'],['15.2K','views on the top clip']],
+   reels:[['y_meta',15200,'Meta execs dodge accountability',TT('young.peoples.all','7693676620111940877'),'TikTok'],['y_baaja',8623,'What BAAJA actually does',TT('young.peoples.all','7714830015900241183'),'TikTok'],['y_lasttuesday',8181,'After the midterms',IG('Dfj_ik4RLpv'),'Instagram'],['y_accountable',6766,'OpenAI, held to account',TT('young.peoples.all','7693238187069574414'),'TikTok'],['y_ducks',3284,'Better design on social media',IG('Dew7gnZxm9-'),'Instagram'],['y_issueone',3091,'Collab with Issue One',IG('DeR_CaOzfV_'),'Instagram'],['y_electionnight',2785,'Election night breakdown',IG('DfXkObOOPwL'),'Instagram'],['y_2050',2274,'Street interviews: life in 2050',IG('De2OIPaM_i-'),'Instagram'],['y_dgaf',2098,'Zuckerberg on AI girlfriends',TT('young.peoples.all','7694041357572148494'),'TikTok'],['y_aicompanions',1676,'NY attorney general on AI companions',IG('DfITvdaB84B'),'Instagram'],['y_kawasaki',1142,'Collab with Guy Kawasaki',IG('DernEYJEUgi'),'Instagram']],
+   gfx:[['yg_fireside','Fireside chat event flyer'],['yg_unplug','Unplug and Unwind event poster'],['yg_ballot','A New American Dream was on the ballot'],['yg_verdict','Meta found guilty in New Mexico lawsuit'],['yg_170orgs','170 orgs say no to reviving the AI moratorium'],['yg_growth','YPA\'s growth in 2025']]},
+  {id:'amplify', name:'Amplify GA', handle:'Fake Clinics Suck · Content Creator Associate, 2024', href:null,
+   why:'A six-month street-interview video series and campaign in Georgia.',
+   nums:[['30,000+','Instagram views in one month'],['2,761','accounts reached that month'],['Nearly half','of them weren\'t following yet'],['6','months, on Instagram, YouTube and X']],
+   reels:[['f_teaser',null,'Series teaser'],['f_trailer',null,'Series trailer'],['f_skit',null,'Skit: "I\'m a fake clinic"'],['f_notrained',null,'Skit: no trained staff'],['f_funding',null,'Interview: funding'],['f_sylvester',null,'Interview: Sylvester']],
+   gfx:[['g_carnival','Repro Summer Carnival 2024 flyer'],['g_cookchat','Black Cookchat event flyer'],['g_communitychat','Community chat flyer'],['g_streetinterviews','Call for street interviews'],['g_because','Fake Clinics Suck series cover'],['g_4in5','Polling graphic: 4 in 5 Georgia voters']]},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const k = n => n >= 10000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : n.toLocaleString('en-US');
+
+document.getElementById('accts').innerHTML = projects.map(p =>
+  `<li><a href="#${p.id}"><span class="n">${esc(p.name)}</span><span class="h">${esc(p.handle)}</span></a></li>`).join('');
+
+const reel = (p) => ([f,v,cap,href,plat]) => `<figure class="reel">
+  <video src="media/${f}.mp4" poster="media/${f}.jpg" controls playsinline preload="none" aria-label="${esc(cap)}"></video>
+  <figcaption>${v ? `<b>${k(v)} views</b>` : ''}${href ? `<a href="${href}" target="_blank" rel="noreferrer">${esc(cap)}</a>` : esc(cap)}${plat ? ` · ${esc(plat)}` : ''}</figcaption></figure>`;
+
+document.getElementById('projects').innerHTML = projects.map(p => `
+<section id="${p.id}" aria-labelledby="${p.id}-h"><div class="wrap">
+  <div class="ph">
+    <div><h2 id="${p.id}-h">${esc(p.name)}</h2><p class="handle">${p.href ? `<a href="${p.href}" target="_blank" rel="noreferrer">${esc(p.handle)}</a>` : esc(p.handle)}</p></div>
+    <p class="why">${esc(p.why)}</p>
+  </div>
+  <div class="nums">${p.nums.map(([b,s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+  <div class="reels" tabindex="0" aria-label="${esc(p.name)} videos">${p.reels.map(reel(p)).join('')}</div>
+  ${p.gfx ? `<p class="sub">Graphics and event promotion</p><div class="gfx">${p.gfx.map(([f,a]) => `<img src="media/${f}.jpg" alt="${esc(a)}" loading="lazy">`).join('')}</div>` : ''}
+</div></section>`).join('');
+
+document.querySelectorAll('.reels').forEach(r => r.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); r.scrollBy({left:(e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * 0.8, behavior:'smooth'}); }
+}));
+document.addEventListener('play', e => { document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }); }, true);
+}
+</script>
+</body>
+</html>
